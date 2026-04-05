@@ -34,11 +34,11 @@ class SearchManager:
         time.sleep(2)
         try:
             sort_dropdown = WebDriverWait(self.driver, 10).until(
-                EC.element_to_be_clickable((By.CSS_SELECTOR, '#layBodyWrap > div > div > div.l_search_content > div.search_content > div.c_search_sorting > div > div > div')))
+                EC.element_to_be_clickable((By.CSS_SELECTOR, '.sorting_filter')))
             sort_dropdown.click()
-            
+
             sort_low_price = WebDriverWait(self.driver, 10).until(
-                EC.element_to_be_clickable((By.CSS_SELECTOR, '#layBodyWrap > div > div > div.l_search_content > div.search_content > div.c_search_sorting > div > div > div > ul > li:nth-child(3)'))
+                EC.element_to_be_clickable((By.XPATH, '//button[contains(text(),"낮은 가격순")]'))
             )
             sort_low_price.click()
             time.sleep(3)
@@ -57,11 +57,11 @@ class SearchManager:
         time.sleep(2)
         try:
             sort_dropdown = WebDriverWait(self.driver, 10).until(
-                EC.element_to_be_clickable((By.CSS_SELECTOR, '#layBodyWrap > div > div > div.l_search_content > div.search_content > div.c_search_sorting > div > div > div')))
+                EC.element_to_be_clickable((By.CSS_SELECTOR, '.sorting_filter')))
             sort_dropdown.click()
-            
+
             sort_high_price = WebDriverWait(self.driver, 10).until(
-                EC.element_to_be_clickable((By.CSS_SELECTOR, '#layBodyWrap > div > div > div.l_search_content > div.search_content > div.c_search_sorting > div > div > div > ul > li:nth-child(6)'))
+                EC.element_to_be_clickable((By.XPATH, '//button[contains(text(),"높은 가격순")]'))
             )
             sort_high_price.click()
             time.sleep(3)
