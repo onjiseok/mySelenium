@@ -23,7 +23,7 @@ class SearchManager:
         time.sleep(3)
 
         # 검증: 검색 결과 상품이 1개 이상 존재하는지 확인
-        products = self.driver.find_elements(By.CSS_SELECTOR, '.c_card_item')
+        products = self.driver.find_elements(By.CSS_SELECTOR, '.c-search-list__item')
         if len(products) > 0:
             print(f"[PASS] SCH_001: '{keyword}' 검색 결과 {len(products)}개 상품 표시")
         else:
@@ -80,7 +80,7 @@ class SearchManager:
         time.sleep(2)
         try:
             # 1페이지 첫 번째 상품명 저장
-            first_page_products = self.driver.find_elements(By.CSS_SELECTOR, '.c_card_item')
+            first_page_products = self.driver.find_elements(By.CSS_SELECTOR, '.c-search-list__item')
             first_page_first_name = first_page_products[0].text if first_page_products else ""
 
             # 2페이지 클릭
@@ -91,7 +91,7 @@ class SearchManager:
             time.sleep(3)
 
             # 검증: 2페이지 첫 번째 상품이 1페이지와 다른지 확인
-            second_page_products = self.driver.find_elements(By.CSS_SELECTOR, '.c_card_item')
+            second_page_products = self.driver.find_elements(By.CSS_SELECTOR, '.c-search-list__item')
             second_page_first_name = second_page_products[0].text if second_page_products else ""
 
             if second_page_first_name and first_page_first_name != second_page_first_name:
@@ -104,7 +104,7 @@ class SearchManager:
     def _get_product_prices(self, count):
         """상품 가격 추출 (내부 헬퍼 메서드)"""
         try:
-            price_elements = self.driver.find_elements(By.CSS_SELECTOR, '.c_prd_price .value')
+            price_elements = self.driver.find_elements(By.CSS_SELECTOR, '.c-card-item__price')
             prices = []
             for el in price_elements[:count]:
                 price_text = re.sub(r'[^\d]', '', el.text)
